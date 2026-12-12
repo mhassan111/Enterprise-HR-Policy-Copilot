@@ -1,4 +1,4 @@
-# PeoplePrime Technologies Internal HR Handbook
+# NovaTore Technologies Internal HR Handbook
 
 ## Annual Leave
 Full-time employees receive 20 days of paid annual leave per calendar year. Leave requests should normally be submitted through the HR portal at least 5 working days before the planned leave date. Manager approval is required. Unused leave may be carried forward up to 5 days into the next calendar year and must be used by March 31 unless HR grants an exception.

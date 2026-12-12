@@ -7,7 +7,7 @@ HR product using LangGraph, FastAPI, Pinecone, Google Gemini, Tavily, HTML, CSS,
 
 ### Customer
 
-NovaRetail, a fictional 3,000-employee retail company.
+NovaTore, a fictional 3,000-employee retail company.
 
 ### Problem
 
