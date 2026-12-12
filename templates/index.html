@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ app_name }}</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="/static/css/brand.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-badge">PEOPLE · POLICY · SUPPORT</div>
+        <h1>Enterprise HR<br/>Policy Copilot</h1>
+        <p class="muted">Clear, grounded guidance for your workplace questions.</p>
+      </div>
+      <div class="workflow-card">
+        <h3>How it works</h3>
+        <div class="flow-step">1. Understand your question</div>
+        <div class="flow-step">2. Search company policies</div>
+        <div class="flow-step">3. Check trusted sources</div>
+        <div class="flow-step">4. Consult public guidance if needed</div>
+        <div class="flow-step">5. Refine the response</div>
+        <div class="flow-step">6. Share helpful guidance</div>
+      </div>
+      <button id="openUpload" class="secondary-btn">+ Add HR Document</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <span class="status-dot"></span>
+          <span>Enterprise HR Policy Copilot</span>
+        </div>
+        <span class="pill">Grounded HR answers</span>
+      </header>
+      <section id="chat" class="chat-area">
+        <div class="message assistant">
+          <div class="avatar">HR</div>
+          <div class="bubble">
+            <strong>How can I help you today?</strong>
+            <p>Ask about company policies, benefits, leave, or workplace support. I’ll use trusted sources to guide my answer.</p>
+          </div>
+        </div>
+      </section>
+      <section class="composer-wrap">
+        <div class="examples">
+          <button class="example">How much annual leave do I get?</button>
+          <button class="example">Can you explain our remote work policy?</button>
+          <button class="example">What support is available for new parents?</button>
+        </div>
+        <form id="chatForm" class="composer">
+          <textarea id="question" rows="2" placeholder="Ask a question about your workplace..." required></textarea>
+          <button type="submit" class="send-btn">Ask a question</button>
+        </form>
+      </section>
+    </main>
+    <aside class="trace-panel">
+      <h2>Answer details</h2>
+      <p class="muted">See the information used to prepare your response.</p>
+      <div id="trace" class="trace-list"><div class="empty">No request yet.</div></div>
+      <div class="source-box">
+        <span>Answer source</span>
+        <strong id="sourceUsed">—</strong>
+      </div>
+    </aside>
+  </div>
+  <div id="uploadModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head"><h2>Add an HR document</h2><button id="closeUpload">×</button></div>
+      <p class="muted">Add a PDF, TXT, Markdown, or DOCX file to the policy knowledge base.</p>
+      <input id="adminKey" type="password" placeholder="Administrator key" />
+      <input id="fileInput" type="file" accept=".pdf,.txt,.md,.docx" />
+      <button id="uploadBtn" class="send-btn full">Add document</button>
+      <div id="uploadStatus" class="upload-status"></div>
+    </div>
+  </div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
