@@ -28,6 +28,19 @@ function formatText(s = '') {
     return escapeHtml(s).replace(/\n/g, '<br>');
 }
 
+async function readResponseData(response, fallbackMessage) {
+    const body = await response.text();
+    let data = null;
+    try {
+        data = body ? JSON.parse(body) : null;
+    } catch {
+        data = null;
+    }
+    if (!response.ok) throw new Error(data?.detail || `${fallbackMessage} (HTTP ${response.status})`);
+    if (!data || typeof data !== 'object') throw new Error('The server returned an empty or invalid response.');
+    return data;
+}
+
 function addMessage(role, text, source = '', citations = []) {
     const wrap = document.createElement('div');
     wrap.className = `message ${role}`;
@@ -55,8 +68,7 @@ async function askAgent(q) {
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({question: q})
         });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || 'Request failed');
+        const data = await readResponseData(res, 'Request failed');
         addMessage('assistant', data.answer, data.source_used, data.citations || []);
         renderTrace(data.trace || []);
         sourceUsed.textContent = data.source_used;
@@ -91,8 +103,7 @@ document.getElementById('uploadBtn').onclick = async () => {
     fd.append('file', file);
     try {
         const r = await fetch('/api/ingest', {method: 'POST', headers: {'X-Admin-Key': key}, body: fd});
-        const d = await r.json();
-        if (!r.ok) throw new Error(d.detail || 'The document could not be added.');
+        const d = await readResponseData(r, 'The document could not be added.');
         status.textContent = `Added ${d.file} to the knowledge base (${d.chunks} sections).`;
     } catch (e) {
         status.textContent = `Error: ${e.message}`;

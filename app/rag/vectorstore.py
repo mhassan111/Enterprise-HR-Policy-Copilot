@@ -1,5 +1,6 @@
 import time
 
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_pinecone import PineconeVectorStore
 from pinecone import Pinecone, ServerlessSpec
@@ -19,7 +20,7 @@ _vectorstore = None
 
 EMBEDDING_DIMENSIONS = {
     "BAAI/bge-small-en-v1.5": 384,
-    "gemini-embedding-001": 3072,
+    "gemini-embedding-001": 768,
 }
 
 
@@ -73,9 +74,13 @@ def get_embedding_dimension(model_name: str | None = None) -> int:
 def get_embeddings():
     global _embeddings
     if _embeddings is None:
-        _embeddings = HuggingFaceEmbeddings(
-            model=settings.embedding_model,
+        _embeddings = GoogleGenerativeAIEmbeddings(
+            model="gemini-embedding-001",
+            output_dimensionality=768,
         )
+        # _embeddings = HuggingFaceEmbeddings(
+        #     model=settings.embedding_model,
+        # )
     return _embeddings
 
 
